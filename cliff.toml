@@ -69,3 +69,6 @@ commit_parsers = [
   { message = "^ignore", skip = true },
   { body = ".*security", group = "🔒️ Security" },
 ]
+
+[bump]
+initial_tag = "v0.1.0"
