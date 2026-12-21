@@ -1,0 +1,61 @@
+name: Repository policy
+
+on:
+  pull_request:
+  push:
+    branches: [main, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  policy:
+    name: Repository policy
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Scan commit history
+        run: go run github.com/zricethezav/gitleaks/v8@v8.30.1 git --redact --no-banner .
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Install policy tools outside the checkout
+        run: |
+          npm install --prefix "$RUNNER_TEMP/policy" --no-save --no-package-lock --ignore-scripts \
+            @commitlint/cli@21.2.2 @commitlint/config-conventional@21.2.2 markdownlint-cli2@0.25.0
+          python3 -m pip install --target "$RUNNER_TEMP/policy/python" PyYAML==6.0.3
+          echo "$RUNNER_TEMP/policy/node_modules/.bin" >> "$GITHUB_PATH"
+          echo "NODE_PATH=$RUNNER_TEMP/policy/node_modules" >> "$GITHUB_ENV"
+          echo "PYTHONPATH=$RUNNER_TEMP/policy/python" >> "$GITHUB_ENV"
+
+      - name: Lint incoming commits
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          if [[ -n "$BASE" && ! "$BASE" =~ ^0+$ ]]; then
+            commitlint --from "$BASE" --to "$HEAD_SHA" --git-log-args=--no-merges
+          else
+            # Manual runs and newly created branches have no previous push.
+            commitlint --last
+          fi
+
+      - name: Check repository files and hook modes
+        run: python3 .github/scripts/check-policy.py
+
+      - name: Lint shell scripts and workflows
+        run: |
+          git ls-files -z -- '*.sh' '*.bash' '.github/hooks/*' | xargs -0 -r shellcheck --
+          go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+
+      - name: Lint Markdown
+        run: markdownlint-cli2 --no-modules '*.md' 'docs/**/*.md' '.github/**/*.md'
