@@ -80,7 +80,7 @@
 <!--
   Provide a clear, step‑by‑step list of commands or actions
   a reviewer can run to verify your changes work as expected.
-  Use bullet points with code blocks if needed.
+  Always use bullet points with code blocks.
   Example:
   - [ ] `pi --list-models` — model catalogue lists your providers
   - [ ] `bash packages/prism-core/scripts/new-branch.sh feat test-branch` — creates correct branch
