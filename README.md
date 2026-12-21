@@ -24,7 +24,7 @@ Keep these factors in mind when setting up repositories.
   * [Update `README.md`](#update-readmemd)
 * [Git Hooks](#git-hooks)
   * [Configuration](#configuration)
-  * [Symlinks](#symlinks)
+  * [Activation](#activation)
 * [Initial Commit](#initial-commit)
   * [Stage All](#stage-all)
   * [Commit](#commit)
@@ -51,10 +51,10 @@ Keep these factors in mind when setting up repositories.
 
 ```sh
 🚧 WARNING
-# This is only required if you do not already have commitlint and git-cliff installed.
+# Skip this step if you already have the tools installed.
 ```
 
-Install `commitlint` and `git-cliff` globally and then generate a commitlint config file.
+Install [Gitleaks](https://github.com/gitleaks/gitleaks#installing) for the pre-commit hook. Install Commitlint and its preset for the commit-message hook, and git-cliff for changelogs.
 
 ```text
 npm i -g @commitlint/config-conventional @commitlint/cli git-cliff
@@ -98,7 +98,7 @@ Take this time to update the `README.md` with at least basic repository informat
 
 ### Update `cliff.toml`
 
-Be sure to modify `cliff.toml` and replace all the instances of `kyaulabs/template` with the new repository location.
+The supplied `cliff.toml` uses the branch's upstream GitHub repository for release and commit links. If git-cliff cannot detect it, pass `--github-repo OWNER/REPOSITORY` or omit links by leaving the repository unset.
 
 ### Add Actions
 
@@ -119,20 +119,18 @@ on:
 
 ### Configuration
 
-Generate a config for commitlint.
+Keep the supplied `commitlint.config.cjs`. It extends the conventional preset with the `patch` and `ignore` types used by this template.
 
-```c
-echo "module.exports = { extends: ['@commitlint/config-conventional'] };" > commitlint.config.js
+### Activation
+
+After reviewing the hooks, enable them in each clone. Git will use the tracked files directly, so updates do not require copying them again.
+
+```sh
+chmod u+x .github/hooks/*
+git config --local core.hooksPath .github/hooks
 ```
 
-### Symlinks
-
-Copy or symlink to the hooks located inside of `.github/hooks`.
-
-```text
-chmod u+x .github/hook/*
-cp .github/hooks/* .git/hooks/
-```
+Gitleaks scans staged changes and redacts findings. Commitlint validates the commit message.
 
 ## Initial Commit
 
@@ -147,10 +145,10 @@ git add -A
 
 ### Commit
 
-Push the initial commit with (non-commitlint verified message).
+Sign the initial commit. The `ignore` type passes Commitlint but keeps this setup commit out of the changelog.
 
 ```text
-git commit -S -a -m "ignore: here be dragons"
+git commit -S -m "ignore: here be dragons"
 ```
 
 Finally set the main branch name.
@@ -382,27 +380,23 @@ chore(release): v0.0.1 [skip ci]
 
 ## Changelog
 
-Once you have published at least one proper commit using conventional commits syntax you will be able to generate a changelog.
+Generate `CHANGELOG.md` from Conventional Commits and existing `vX.Y.Z` release tags. Commits since the latest release appear under `[unreleased]`.
 
 ```bash
-git cliff --tag 0.0.1
+git cliff --output CHANGELOG.md
 ```
 
-After the initial run of git-cliff all subsequent runs should detect the version automatically.
+When preparing a release, supply the upcoming version instead. `--tag` labels the changelog without creating a Git tag.
 
 ```bash
-git cliff
+git cliff --tag v0.1.0 --output CHANGELOG.md
 ```
 
-A typical workflow should look like the following.
+Review the generated file, then commit it separately so the commit links remain valid.
 
 ```bash
-git add -A                      # add all un-indexed and changed files to the commit
-git commit -S -a -m "<message>" # add a conventional commit message and sign the commit
-git cliff                       # generate a new changelog
-git add CHANGELOG.md            # add the changelog file to the commit
-git commit --amend --no-edit    # ammend the added file to the previous un-pushed commit
-git push -u origin develop      # finally, push the commit
+git add CHANGELOG.md
+git commit -S -m "chore(release): v0.1.0"
 ```
 
 ## Unity Projects
