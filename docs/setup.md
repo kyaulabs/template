@@ -94,13 +94,16 @@ git fetch origin
 commitlint --from origin/develop --to HEAD
 gitleaks git --redact --no-banner .
 shellcheck .github/hooks/*
-python3 .github/scripts/check-policy.py
+GITHUB_REPOSITORY=$(gh repo view --json nameWithOwner -q .nameWithOwner) \
+  python3 .github/scripts/check-policy.py
 markdownlint-cli2 --no-modules '*.md' 'docs/**/*.md' '.github/**/*.md'
 ```
 
-The metadata check needs Python 3.11+ and PyYAML. Use the workflow's pinned
-versions for parity. Dependabot checks GitHub Actions weekly; review updates
-before merging. Add application-specific builds and tests separately.
+The metadata check needs Python 3.11+ and PyYAML. Install ShellCheck,
+actionlint and markdownlint-cli2 for linting. Run `actionlint` at the project
+root to check all workflows. Use the workflow's pinned versions for parity.
+Dependabot checks GitHub Actions weekly; review updates before merging.
+Add application-specific builds and tests separately.
 
 Review each [workflow example](https://github.com/kyaulabs/template-workflows)
 before copying it. Some run on pushes or completed workflows, not just manual
