@@ -28,8 +28,8 @@ license in `LICENSE` so local links resolve. Add stack-specific ignores using
 ## Tools
 
 Configure [GitHub-verified GPG signing](https://docs.github.com/en/authentication/managing-commit-signature-verification)
-for the author account. Install Git, GitHub CLI, Node.js 24 with npm,
-[Gitleaks](https://github.com/gitleaks/gitleaks#installing) 8.19 or newer and
+for the author account. Install Git, Bash, GitHub CLI, Node.js 24 with npm,
+[Betterleaks](https://github.com/betterleaks/betterleaks#installation) 2.0.3 and
 [git-cliff](https://git-cliff.org/docs/installation/) 2.14 or newer.
 If your project does not already provide Commitlint:
 
@@ -46,7 +46,7 @@ In each trusted clone, run:
 chmod u+x .github/hooks/*
 git config --local core.hooksPath .github/hooks
 printf 'build: verify toolchain\n' | commitlint
-gitleaks git --pre-commit --staged --redact --no-banner .
+git hook run pre-commit
 ```
 
 ## GitHub settings
@@ -92,7 +92,7 @@ checks locally with the corresponding tools installed:
 ```sh
 git fetch origin
 commitlint --from origin/develop --to HEAD
-gitleaks git --redact --no-banner .
+betterleaks git . --redact --no-banner
 shellcheck .github/hooks/*
 GITHUB_REPOSITORY=$(gh repo view --json nameWithOwner -q .nameWithOwner) \
   python3 .github/scripts/check-policy.py
