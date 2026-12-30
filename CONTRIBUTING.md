@@ -44,8 +44,8 @@ characters. Separate the explanation and trailers with blank lines.
 * `ignore` and `chore(release)` omit routine entries from the changelog.
   Mark breaking changes with `!` or a `BREAKING CHANGE:` footer and explain the migration.
 
-Stage only intended files and review `git diff --cached`. Gitleaks scans the index;
-Commitlint validates the message. Fix failures rather than bypassing the hooks.
+Stage only intended files and review `git diff --cached`. Betterleaks scans staged
+additions; Commitlint validates the message. Fix failures rather than bypassing the hooks.
 Use `git commit -S -s` for a GPG signature and sign-off. They are separate checks.
 
 ```text

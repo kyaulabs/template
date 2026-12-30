@@ -1,2 +1,5 @@
-#!/bin/sh
-exec gitleaks git --pre-commit --staged --redact --no-banner --no-color .
+#!/usr/bin/env bash
+set -o pipefail
+
+git diff --cached --no-ext-diff --no-textconv --no-color --src-prefix=a/ --dst-prefix=b/ |
+  betterleaks stdin --git-diff --redact --no-banner --no-color

@@ -2,7 +2,7 @@
 
 [https://kyaulabs.com/](https://kyaulabs.com/)
 
-[![Contributor Covenant](https://img.shields.io/badge/contributor%20covenant-2.1-4baaaa.svg?logo=open-source-initiative&logoColor=4baaaa)](CODE_OF_CONDUCT.md) &nbsp; [![Conventional Commits](https://img.shields.io/badge/conventional%20commits-1.0.0-fe5196?style=flat&logo=conventionalcommits)](https://www.conventionalcommits.org/en/v1.0.0/) &nbsp; [![GitHub](https://img.shields.io/github/license/kyaulabs/template?logo=creativecommons)](LICENSE) &nbsp; [![Gitleaks](https://img.shields.io/badge/protected%20by-gitleaks-blue?logo=git&logoColor=seagreen&color=seagreen)](https://github.com/zricethezav/gitleaks)  
+[![Contributor Covenant](https://img.shields.io/badge/contributor%20covenant-2.1-4baaaa.svg?logo=open-source-initiative&logoColor=4baaaa)](CODE_OF_CONDUCT.md) &nbsp; [![Conventional Commits](https://img.shields.io/badge/conventional%20commits-1.0.0-fe5196?style=flat&logo=conventionalcommits)](https://www.conventionalcommits.org/en/v1.0.0/) &nbsp; [![GitHub](https://img.shields.io/github/license/kyaulabs/template?logo=creativecommons)](LICENSE) &nbsp; [![Betterleaks](https://img.shields.io/badge/protected%20by-betterleaks-blue?logo=git&logoColor=seagreen&color=seagreen)](https://github.com/betterleaks/betterleaks)\
 [![Semantic Versioning](https://img.shields.io/github/v/release/kyaulabs/template?include_prereleases&logo=semver&sort=semver)](https://semver.org) &nbsp; [![Discord](https://img.shields.io/discord/88713030895943680?logo=discord&color=blue&logoColor=white)](https://discord.gg/DSvUNYm)
 
 ## About
@@ -49,7 +49,7 @@ git config --local core.hooksPath .github/hooks
 
 ## Prerequisites
 
-Use Git with GPG signing, [Gitleaks](https://github.com/gitleaks/gitleaks),
+Use Git with GPG signing, Bash, [Betterleaks](https://github.com/betterleaks/betterleaks),
 Node.js and Commitlint. Maintainers also use GitHub CLI and git-cliff.
 See [tool installation](docs/setup.md#tools) for versions and commands.
 
@@ -73,4 +73,4 @@ See [tool installation](docs/setup.md#tools) for versions and commands.
 
 * [Commitlint](https://github.com/conventional-changelog/commitlint)
 * [git-cliff](https://github.com/orhun/git-cliff)
-* [Gitleaks](https://github.com/gitleaks/gitleaks)
+* [Betterleaks](https://github.com/betterleaks/betterleaks)
