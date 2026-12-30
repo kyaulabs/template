@@ -7,7 +7,7 @@
 - For behavior changes, reproduce the problem with a focused test, make it pass,
   then refactor. Run the relevant checks and review the diff before handoff.
 - Do not read or commit credentials. Use examples with placeholders. Keep the
-  staged Gitleaks and commit-message hooks enabled; never bypass a failed check.
+  staged Betterleaks and commit-message hooks enabled; never bypass a failed check.
 - Sign Conventional Commits with GPG. Explain what changed and why. Stage only
   intended files and report the tests run, failures and outstanding risks.
 - Use the [PR template](.github/PULL_REQUEST_TEMPLATE.md). Complete the Test Plan
